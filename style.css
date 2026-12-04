@@ -1,0 +1,303 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #231f47;
+  --primary: #4338ca;
+  --primary-dark: #352aa8;
+  --ink: #1e1b3a;
+  --grey: #55587a;
+  --line: #d9daea;
+  --good: #15803d;
+  --good-bg: #e6f5ec;
+  --bad: #b42318;
+  --bad-bg: #fdecea;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Rubik", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+h1, h2, h3, p, ol {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+h2:focus-visible,
+legend:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* top heading */
+.top {
+  padding: 2.5rem 1.25rem 1.5rem;
+  text-align: center;
+  color: #fff;
+}
+
+.top h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
+}
+
+.top p {
+  color: #c9c6ee;
+}
+
+/* the white card that holds every screen */
+.wrap {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
+}
+
+.card {
+  padding: 2rem;
+  background: #fff;
+  border-radius: 18px;
+}
+
+.card h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.6rem;
+}
+
+.card[hidden] {
+  display: none;
+}
+
+.best {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.best:empty {
+  display: none;
+}
+
+.btn {
+  margin-top: 1.5rem;
+  padding: 0.85rem 1.75rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 10px;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+}
+
+/* progress */
+.progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--grey);
+}
+
+.bar {
+  height: 0.5rem;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  background: #e6e7f4;
+  border-radius: 999px;
+}
+
+.bar-fill {
+  width: 0;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* question */
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  margin-bottom: 1rem;
+  padding: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3.2rem;
+  padding: 0.7rem 1rem;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: var(--primary);
+}
+
+.option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.option:has(input:checked) {
+  border-color: var(--primary);
+  background: #f1f0fd;
+}
+
+.option.locked {
+  cursor: default;
+}
+
+.option.correct {
+  border-color: var(--good);
+  background: var(--good-bg);
+}
+
+.option.wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+/* a tick or cross, so it's not only colour that shows the answer */
+.option.correct::after,
+.option.wrong::after {
+  position: absolute;
+  right: 1rem;
+  font-weight: 700;
+}
+
+.option.correct::after {
+  content: "✓";
+  color: var(--good);
+}
+
+.option.wrong::after {
+  content: "✗";
+  color: var(--bad);
+}
+
+.feedback {
+  min-height: 1.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+
+.feedback strong {
+  display: block;
+}
+
+/* summary */
+.result-score {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--primary);
+}
+
+.result-message {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.card h3 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.15rem;
+}
+
+.review {
+  padding-left: 1.25rem;
+}
+
+.review li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.review li:last-child {
+  border-bottom: none;
+}
+
+.review .q {
+  font-weight: 500;
+}
+
+.review .answer {
+  font-size: 0.92rem;
+  color: var(--grey);
+}
+
+.review .tag-good { color: var(--good); font-weight: 600; }
+.review .tag-bad { color: var(--bad); font-weight: 600; }
+
+/* phones */
+@media (max-width: 480px) {
+  .top {
+    padding-top: 1.75rem;
+  }
+
+  .top h1 {
+    font-size: 2rem;
+  }
+
+  .wrap {
+    padding-inline: 0.6rem;
+  }
+
+  .card {
+    padding: 1.25rem 1rem;
+  }
+
+  legend {
+    font-size: 1.15rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    transition: none;
+  }
+}

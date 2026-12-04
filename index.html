@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevQuiz - Web Development Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="top">
+    <h1>DevQuiz</h1>
+    <p>10 questions on HTML, CSS, JavaScript, SQL and Java</p>
+  </header>
+
+  <main class="wrap">
+
+    <!-- start screen -->
+    <section id="start-screen" class="card">
+      <h2 id="start-title" tabindex="-1">Ready to test yourself?</h2>
+      <p>Pick one answer for each question and press Check answer to see if you got it right. You can read a short explanation after every question.</p>
+      <p id="best" class="best"></p>
+      <button type="button" id="start-btn" class="btn">Start quiz</button>
+    </section>
+
+    <!-- question screen -->
+    <section id="quiz-screen" class="card" hidden>
+      <div class="progress-row">
+        <p id="counter">Question 1 of 10</p>
+        <p id="live-score">Score: 0</p>
+      </div>
+      <div class="bar"><div id="bar-fill" class="bar-fill"></div></div>
+
+      <form id="quiz-form">
+        <fieldset>
+          <legend id="question" tabindex="-1"></legend>
+          <div id="options" class="options"></div>
+        </fieldset>
+
+        <p id="feedback" class="feedback" role="status"></p>
+
+        <button type="submit" id="action-btn" class="btn">Check answer</button>
+      </form>
+    </section>
+
+    <!-- summary screen -->
+    <section id="result-screen" class="card" hidden>
+      <h2 id="result-title" tabindex="-1">Your result</h2>
+      <p id="result-score" class="result-score"></p>
+      <p id="result-message" class="result-message"></p>
+      <p id="result-best" class="best"></p>
+
+      <h3>Your answers</h3>
+      <ol id="review" class="review"></ol>
+
+      <button type="button" id="restart-btn" class="btn">Try again</button>
+    </section>
+
+  </main>
+
+</body>
+</html>
